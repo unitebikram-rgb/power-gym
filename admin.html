@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171a16" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin | Power Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="admin.css?v=1" />
+  </head>
+  <body class="admin-page">
+    <a class="skip-link" href="#admin-main">Skip to admin content</a>
+    <header class="admin-header">
+      <a class="brand admin-brand" href="index.html" aria-label="Power Gym home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-name">POWER<span>GYM</span></span>
+      </a>
+      <span class="admin-header-label">GYM MANAGEMENT</span>
+      <a class="admin-home-link" href="index.html">View website <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="admin-main" id="admin-main">
+      <section class="admin-auth-card" id="login-panel" aria-labelledby="login-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Staff access</p>
+        <h1 id="login-title">Admin <span>sign in.</span></h1>
+        <p class="admin-intro">Sign in with the gym administrator account to manage membership enquiries.</p>
+        <form id="login-form" class="admin-login-form">
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required />
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+          <button class="button button-dark" type="submit" id="login-button">Sign in</button>
+          <button class="admin-reset-link" type="button" id="reset-password">Forgot password?</button>
+        </form>
+        <p class="admin-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+        <p class="admin-help">Admin access is created by the Firebase project owner. There is no public sign-up.</p>
+      </section>
+
+      <section class="admin-restricted-card" id="restricted-panel" hidden aria-labelledby="restricted-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Access required</p>
+        <h1 id="restricted-title">This account is <span>not an admin.</span></h1>
+        <p class="admin-intro">Ask the Firebase project owner to grant this account admin access. Share this account UID:</p>
+        <code id="restricted-uid"></code>
+        <button class="button button-dark" type="button" id="restricted-signout">Sign out</button>
+        <p class="admin-feedback" id="restricted-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="admin-dashboard" id="dashboard-panel" hidden aria-labelledby="dashboard-title">
+        <div class="dashboard-topline">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Power Gym workspace</p>
+            <h1 id="dashboard-title">Membership <span>enquiries.</span></h1>
+            <p class="admin-intro">Follow up with prospective members and keep every conversation moving.</p>
+          </div>
+          <div class="dashboard-account">
+            <span id="admin-account-email"></span>
+            <button type="button" class="admin-signout" id="signout-button">Sign out</button>
+          </div>
+        </div>
+
+        <div class="dashboard-stats" aria-label="Enquiry summary">
+          <article class="stat-card">
+            <span>Total enquiries</span>
+            <strong id="total-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Needs follow-up</span>
+            <strong id="new-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Trials booked</span>
+            <strong id="trial-count">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Joined</span>
+            <strong id="joined-count">0</strong>
+          </article>
+        </div>
+
+        <section class="inbox-card" aria-labelledby="inbox-title">
+          <div class="inbox-heading">
+            <div>
+              <h2 id="inbox-title">Enquiry inbox</h2>
+              <p id="results-summary">Loading enquiries...</p>
+            </div>
+            <button class="admin-refresh" type="button" id="refresh-button">Refresh</button>
+          </div>
+          <div class="inbox-tools">
+            <label class="search-control">
+              <span class="visually-hidden">Search enquiries</span>
+              <input id="search-input" type="search" placeholder="Search name or email" />
+            </label>
+            <label class="filter-control">
+              <span class="visually-hidden">Filter by enquiry status</span>
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="new">Needs follow-up</option>
+                <option value="contacted">Contacted</option>
+                <option value="trial_booked">Trial booked</option>
+                <option value="joined">Joined</option>
+                <option value="closed">Closed</option>
+              </select>
+            </label>
+          </div>
+          <p class="dashboard-feedback" id="dashboard-feedback" role="status" aria-live="polite"></p>
+          <div class="inbox-table-wrap">
+            <table class="inbox-table">
+              <thead>
+                <tr>
+                  <th scope="col">Prospect</th>
+                  <th scope="col">Interest</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Received</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body"></tbody>
+            </table>
+            <div class="inbox-empty" id="empty-state" hidden>
+              <strong>No enquiries found</strong>
+              <span>New membership enquiries will show up here.</span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="admin-footer">
+      <span>POWER GYM · ADMIN</span>
+      <span>Keep member information private.</span>
+    </footer>
+
+    <script src="firebase-config.js"></script>
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>

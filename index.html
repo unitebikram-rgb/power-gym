@@ -243,7 +243,7 @@
                 <li>Strength and conditioning</li>
                 <li>Room to grow at your pace</li>
               </ul>
-              <a class="membership-link" href="#get-started">Ask about this plan <span aria-hidden="true">↗</span></a>
+              <a class="membership-link" href="#get-started" data-plan="self-led">Ask about this plan <span aria-hidden="true">↗</span></a>
             </article>
             <article class="membership-card membership-card-highlight">
               <span class="membership-tag">A LITTLE MORE SUPPORT</span>
@@ -258,7 +258,7 @@
                 <li>Regular check-ins and support</li>
                 <li>A plan that evolves with you</li>
               </ul>
-              <a class="membership-link" href="#get-started">Ask about this plan <span aria-hidden="true">↗</span></a>
+              <a class="membership-link" href="#get-started" data-plan="guided">Ask about this plan <span aria-hidden="true">↗</span></a>
             </article>
             <article class="membership-card">
               <span class="membership-index">03 / ALL-IN</span>
@@ -272,7 +272,7 @@
                 <li>More coaching when you need it</li>
                 <li>Space for every kind of progress</li>
               </ul>
-              <a class="membership-link" href="#get-started">Ask about this plan <span aria-hidden="true">↗</span></a>
+              <a class="membership-link" href="#get-started" data-plan="all-in">Ask about this plan <span aria-hidden="true">↗</span></a>
             </article>
           </div>
           <p class="membership-note">Not sure where to start? We will help you find a good fit.</p>
@@ -284,13 +284,47 @@
           <div>
             <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Your move</p>
             <h2 id="final-cta-title">Ready when<br /><span>you are.</span></h2>
+            <p class="final-cta-intro">Tell us what you are looking for. Our team will be in touch to help you find the right next step.</p>
           </div>
           <div class="final-cta-action">
-            <p>Start with the kind of support that fits your goals. Your next step is yours to choose.</p>
-            <a class="button button-lime" href="#membership">
-                Review membership options
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" /></svg>
-            </a>
+            <form class="inquiry-form" id="inquiry-form" method="post">
+              <label>
+                Your name
+                <input name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required />
+              </label>
+              <div class="inquiry-form-row">
+                <label>
+                  Email
+                  <input name="email" type="email" autocomplete="email" maxlength="254" required />
+                </label>
+                <label>
+                  Phone <span class="optional-label">optional</span>
+                  <input name="phone" type="tel" autocomplete="tel" maxlength="32" />
+                </label>
+              </div>
+              <label>
+                Membership interest
+                <select name="plan" required>
+                  <option value="">Choose a starting point</option>
+                  <option value="self-led">Build your routine</option>
+                  <option value="guided">Train with a plan</option>
+                  <option value="all-in">Make it your own</option>
+                </select>
+              </label>
+              <label>
+                What would you like help with?
+                <textarea name="message" rows="3" maxlength="1000" placeholder="Your goals, questions, or preferred time to visit"></textarea>
+              </label>
+              <label class="inquiry-trap" aria-hidden="true">
+                Leave this field empty
+                <input name="website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+              <button class="button button-lime inquiry-submit" type="submit">
+                Send enquiry
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" /></svg>
+              </button>
+              <p class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
           <span class="cta-orbit" aria-hidden="true"></span>
         </div>
@@ -304,11 +338,14 @@
           <span class="brand-name">POWER<span>GYM</span></span>
         </a>
         <p>Show up for you. The rest follows.</p>
+        <a class="admin-link" href="admin.html">Admin sign in</a>
         <a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
         <span class="footer-copy">&copy; <span id="current-year"></span> Power Gym</span>
       </div>
     </footer>
 
+    <script src="firebase-config.js"></script>
     <script src="script.js?v=2"></script>
+    <script type="module" src="inquiry.js"></script>
   </body>
 </html>

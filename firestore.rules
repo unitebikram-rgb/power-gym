@@ -1,0 +1,135 @@
+rules_version = '2';
+
+// Assumed Data Model
+//
+// Collection: leads
+// Document ID: Firestore-generated ID
+// Fields:
+//   - name: string, required, 2-100 characters
+//   - email: string, required, valid email, at most 254 characters
+//   - phone: string, required (may be empty), at most 32 characters
+//   - plan: string, required, one of self-led, guided, all-in
+//   - message: string, required, at most 1000 characters
+//   - status: string, required, one of new, contacted, trial_booked, joined, closed
+//   - createdAt: timestamp, required, set to request.time on create, immutable
+//   - updatedAt: timestamp, optional, set to request.time on status updates
+//
+// Collection: admins
+// Document ID: Firebase Authentication UID
+// Fields:
+//   - role: string, required, must equal admin; provisioned by project owner only
+//   - email: string, optional, display-only; provisioned by project owner only
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        (isAuthenticated() && request.resource.data.uid == request.auth.uid);
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isRecent(time) {
+      return time is timestamp &&
+        time > request.time - duration.value(5, 'm') &&
+        time <= request.time;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isValidLead(data) {
+      return hasRequiredFields(data, [
+          'name', 'email', 'phone', 'plan', 'message', 'status', 'createdAt'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'name', 'email', 'phone', 'plan', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 100 &&
+        data.email is string &&
+        data.email.size() <= 254 &&
+        data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$') &&
+        data.phone is string &&
+        data.phone.matches('^[0-9+() .-]{0,32}$') &&
+        data.plan in ['self-led', 'guided', 'all-in'] &&
+        data.message is string &&
+        data.message.size() <= 1000 &&
+        data.status in ['new', 'contacted', 'trial_booked', 'joined', 'closed'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) ||
+          (data.updatedAt is timestamp && isRecent(data.updatedAt)));
+    }
+
+    function immutableLeadFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'name', 'email', 'phone', 'plan', 'message', 'createdAt'
+      ]);
+    }
+
+    function validStatusTransition() {
+      let oldStatus = resource.data.status;
+      let newStatus = request.resource.data.status;
+      return (oldStatus == 'new' && newStatus in ['contacted', 'closed']) ||
+        (oldStatus == 'contacted' && newStatus in ['trial_booked', 'joined', 'closed']) ||
+        (oldStatus == 'trial_booked' && newStatus in ['contacted', 'joined', 'closed']) ||
+        (oldStatus == 'joined' && newStatus == 'closed');
+    }
+
+    match /admins/{adminId} {
+      allow get: if isOwner(adminId);
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    match /leads/{leadId} {
+      allow create: if isValidLead(request.resource.data) &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time &&
+        isRecent(request.resource.data.createdAt) &&
+        uidUnchanged();
+
+      allow read: if isAdmin();
+
+      allow update: if isAdmin() &&
+        isValidLead(request.resource.data) &&
+        uidNotModified() &&
+        immutableLeadFieldsUnchanged() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasAny(['status']) &&
+        request.resource.data.updatedAt == request.time &&
+        validStatusTransition();
+
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

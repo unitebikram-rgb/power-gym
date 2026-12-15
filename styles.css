@@ -900,15 +900,100 @@ p {
 }
 
 .final-cta-action {
-  width: min(350px, 100%);
+  width: min(490px, 100%);
   padding-bottom: 5px;
 }
 
-.final-cta-action p {
-  margin-bottom: 22px;
+.final-cta-intro {
+  max-width: 430px;
+  margin: 24px 0 0;
   color: #c1c5ba;
   font-size: 12px;
   line-height: 1.8;
+}
+
+.inquiry-form {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.inquiry-form label {
+  display: grid;
+  gap: 7px;
+  color: #f0f1eb;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.inquiry-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  background: #30362c;
+  color: var(--white);
+  font: 500 12px var(--font-body);
+}
+
+.inquiry-form textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.inquiry-form input::placeholder,
+.inquiry-form textarea::placeholder {
+  color: #a7ada0;
+}
+
+.optional-label {
+  color: #a7ada0;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.inquiry-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.inquiry-submit {
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+}
+
+.inquiry-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.inquiry-status {
+  min-height: 16px;
+  margin: 0;
+  color: #d3f26a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.inquiry-status[data-error='true'] {
+  color: #ffb6a8;
 }
 
 .cta-orbit {
@@ -970,6 +1055,16 @@ p {
 .back-to-top {
   font-size: 9px;
   font-weight: 600;
+}
+
+.admin-link {
+  color: #c1c5ba;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.admin-link:hover {
+  color: var(--lime);
 }
 
 .back-to-top span {
@@ -1246,6 +1341,10 @@ p {
 
   .final-cta-action {
     margin-top: 28px;
+  }
+
+  .inquiry-form {
+    padding: 19px;
   }
 
   .cta-orbit {

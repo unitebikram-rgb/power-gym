@@ -1,8 +1,8 @@
 window.POWER_GYM_FIREBASE_CONFIG = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'your-project.firebaseapp.com',
-  projectId: 'your-project-id',
-  storageBucket: 'your-project-id.appspot.com',
-  messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyAJfmrHQWKdDgi5fpBKcz5gs9dLSyFMSmY',
+  authDomain: 'power-gym-93b7a.firebaseapp.com',
+  projectId: 'power-gym-93b7a',
+  storageBucket: 'power-gym-93b7a.firebasestorage.app',
+  messagingSenderId: '599654248332',
+  appId: '1:599654248332:web:dd03d9c3d317f3444930a9'
 };
