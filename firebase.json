@@ -12,6 +12,11 @@
     "ignore": [
       "firebase.json",
       "**/.*",
+      ".agents/**",
+      ".claude/**",
+      ".firebase/**",
+      ".git/**",
+      ".github/**",
       "**/node_modules/**",
       "public/**"
     ],
